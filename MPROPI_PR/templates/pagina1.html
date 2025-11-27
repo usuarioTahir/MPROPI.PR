@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Consultar País - Countries Dataset{% endblock %}
+
+{% block content %}
+<h1>🌍 Consultar Informació d'un País</h1>
+
+<form method="POST">
+    <label for="pais">Selecciona un país:</label>
+    <select name="pais" id="pais" required>
+        <option value="">-- Tria un país --</option>
+        {% for pais in paisos %}
+        <option value="{{ pais }}" {% if pais == pais_seleccionat %}selected{% endif %}>
+            {{ pais }}
+        </option>
+        {% endfor %}
+    </select>
+    
+    <button type="submit">Veure Informació</button>
+</form>
+
+{% if dades_pais %}
+<div class="results">
+    <h2>📊 Dades de {{ pais_seleccionat }}</h2>
+    
+    <div class="data-grid">
+        {% for clau, valor in dades_pais.items() %}
+        {% if clau != 'Country' %}
+        <div class="data-item">
+            <div class="data-label">{{ clau }}</div>
+            <div class="data-value">
+                {% if valor is number %}
+                    {{ "%.2f"|format(valor) if valor % 1 != 0 else valor|int }}
+                {% else %}
+                    {{ valor }}
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Filtrar Països - Countries Dataset{% endblock %}
+
+{% block content %}
+<h1>🔍 Filtrar Països per Variable</h1>
+
+<form method="POST">
+    <label for="variable">Selecciona una variable:</label>
+    <select name="variable" id="variable" required>
+        <option value="">-- Tria una variable --</option>
+        {% for nom, valor in variables.items() %}
+        <option value="{{ valor }}" {% if valor == variable_sel %}selected{% endif %}>
+            {{ nom }}
+        </option>
+        {% endfor %}
+    </select>
+    
+    <div class="input-group">
+        <div>
+            <label for="minim">Valor mínim:</label>
+            <input type="number" name="minim" id="minim" step="any" 
+                   value="{{ minim if minim is not none else '' }}" required>
+        </div>
+        
+        <div>
+            <label for="maxim">Valor màxim:</label>
+            <input type="number" name="maxim" id="maxim" step="any" 
+                   value="{{ maxim if maxim is not none else '' }}" required>
+        </div>
+    </div>
+    
+    <button type="submit">Filtrar Països</button>
+</form>
+
+{% if error %}
+<div class="error">
+    ⚠️ {{ error }}
+</div>
+{% endif %}
+
+{% if paisos_filtrats %}
+<div class="results">
+    <h2>✅ Resultats: {{ paisos_filtrats|length }} país(os) trobat(s)</h2>
+    <p style="margin-bottom: 20px; color: #555;">
+        Països amb <strong>{{ variable_sel }}</strong> entre 
+        <strong>{{ minim }}</strong> i <strong>{{ maxim }}</strong>:
+    </p>
+    
+    <ul class="country-list">
+        {% for pais in paisos_filtrats %}
+        <li>🌍 {{ pais }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Countries Dataset{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            padding: 30px;
+            color: #00ff00;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #0a0a0a;
+            border: 2px solid #00ff00;
+            padding: 40px;
+        }
+        
+        nav {
+            display: flex;
+            gap: 0;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #00ff00;
+        }
+        
+        nav a {
+            padding: 10px 20px;
+            background: transparent;
+            color: #00ff00;
+            text-decoration: none;
+            border: 1px solid #00ff00;
+            transition: all 0.2s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        nav a:hover {
+            background: #00ff00;
+            color: #000000;
+        }
+        
+        h1 {
+            color: #00ff00;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 2px solid #00ff00;
+            padding-bottom: 10px;
+        }
+        
+        form {
+            background: transparent;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #00ff00;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #00ff00;
+            background: #000000;
+            color: #00ff00;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            transition: all 0.2s;
+        }
+        
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            background: #0a0a0a;
+            box-shadow: inset 0 0 5px #00ff00;
+        }
+        
+        button {
+            background: transparent;
+            color: #00ff00;
+            padding: 12px 30px;
+            border: 2px solid #00ff00;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        button:hover {
+            background: #00ff00;
+            color: #000000;
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        .error {
+            background: transparent;
+            color: #ff0000;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ff0000;
+            font-weight: bold;
+        }
+        
+        .results {
+            background: transparent;
+            padding: 25px;
+            border: 1px solid #00ff00;
+            margin-top: 20px;
+        }
+        
+        .results h2 {
+            color: #00ff00;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .results p {
+            color: #00ff00;
+        }
+        
+        .results strong {
+            color: #00ff00;
+            font-weight: bold;
+        }
+        
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .data-item {
+            background: transparent;
+            padding: 15px;
+            border: 1px solid #00ff00;
+            transition: all 0.2s;
+        }
+        
+        .data-item:hover {
+            background: #0a0a0a;
+            box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+        
+        .data-label {
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 0.75em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+        
+        .data-value {
+            color: #00ff00;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .country-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .country-list li {
+            background: transparent;
+            padding: 12px 15px;
+            border: 1px solid #00ff00;
+            transition: all 0.2s;
+            font-weight: normal;
+            color: #00ff00;
+        }
+        
+        .country-list li:hover {
+            background: #00ff00;
+            color: #000000;
+        }
+        
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="/">🌍 CONSULTAR PAÍS</a>
+            <a href="/filtrar">🔍 FILTRAR PAÏSOS</a>
+        </nav>
+        
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
